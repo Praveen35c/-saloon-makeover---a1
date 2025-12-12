@@ -1,0 +1,7 @@
+{
+  "name": "Saloon AI Makeover",
+  "description": "AI-powered hairstyle consultant that analyzes your face shape and suggests personalized haircuts with maintenance guides and multi-angle visualizations.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>Saloon AI Makeover</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN for simplicity in this setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'media',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+            },
+            colors: {
+              orange: {
+                50: '#fff7ed',
+                100: '#ffedd5',
+                200: '#fed7aa',
+                300: '#fdba74',
+                400: '#fb923c',
+                500: '#f97316', // Primary Brand
+                600: '#ea580c',
+                700: '#c2410c',
+              },
+              red: {
+                400: '#f87171',
+                500: '#ef4444', // Secondary Brand
+                600: '#dc2626',
+              },
+              slate: {
+                800: '#1e293b',
+                900: '#0f172a', // Main Text
+                950: '#020617', // Dark Background
+              }
+            },
+            animation: {
+              'blob': 'blob 10s infinite',
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'pulse-glow': 'pulseGlow 2s infinite',
+            },
+            keyframes: {
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              pulseGlow: {
+                '0%, 100%': { boxShadow: '0 0 10px rgba(249, 115, 22, 0.2)' },
+                '50%': { boxShadow: '0 0 25px rgba(249, 115, 22, 0.5)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #ffffff;
+        color: #0f172a;
+        overflow-x: hidden;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #020617;
+          color: #f8fafc;
+        }
+      }
+      
+      /* Dynamic Background */
+      .bg-gradient-mesh {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        background: radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.05), transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(239, 68, 68, 0.05), transparent 40%);
+        pointer-events: none;
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        .bg-gradient-mesh {
+          background: radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.1), transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(220, 38, 38, 0.1), transparent 40%);
+        }
+      }
+
+      .blob-cont {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      
+      .blob {
+        position: absolute;
+        filter: blur(80px);
+        opacity: 0.6;
+        animation: blob 15s infinite alternate;
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        .blob { opacity: 0.3; }
+      }
+
+      /* Glass Utilities - Adaptive */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(249, 115, 22, 0.1);
+        box-shadow: 0 10px 40px -10px rgba(249, 115, 22, 0.1);
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        .glass-panel {
+          background: rgba(15, 23, 42, 0.6);
+          border: 1px solid rgba(249, 115, 22, 0.2);
+          box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+      }
+      
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        .glass-card {
+          background: rgba(30, 41, 59, 0.6);
+          border: 1px solid rgba(51, 65, 85, 0.5);
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.1/",
+    "react/": "https://esm.sh/react@^19.2.1/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.560.0",
+    "vite": "https://esm.sh/vite@^7.2.7",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="blob-cont">
+      <div class="blob bg-orange-200 dark:bg-orange-900 w-96 h-96 rounded-full top-0 left-0 mix-blend-multiply dark:mix-blend-screen"></div>
+      <div class="blob bg-red-200 dark:bg-red-900 w-96 h-96 rounded-full top-1/4 right-0 mix-blend-multiply dark:mix-blend-screen animation-delay-2000"></div>
+      <div class="blob bg-orange-100 dark:bg-orange-800 w-80 h-80 rounded-full bottom-0 left-1/4 mix-blend-multiply dark:mix-blend-screen animation-delay-4000"></div>
+    </div>
+    <div class="bg-gradient-mesh"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
